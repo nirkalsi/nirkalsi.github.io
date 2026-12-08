@@ -248,7 +248,7 @@ function drawReels(){
  g.save();g.beginPath();g.rect(GX,GY,GW,GH);g.clip();
  for(let r=0;r<R;r++){
   const bo=reelBounce[r];g.save();g.translate(0,bo);
-  const cg=g.createLinearGradient(0,GY,0,GY+GH);cg.addColorStop(0,'#10102a');cg.addColorStop(.5,'#1c1440');cg.addColorStop(1,'#0a0a1e');g.fillStyle=cg;g.fillRect(GX+r*CW,GY-40,CW,GH+80);
+  const cg=g.createLinearGradient(0,GY,0,GY+GH);cg.addColorStop(0,'#3a0e18');cg.addColorStop(.5,'#2a0812');cg.addColorStop(1,'#16040a');g.fillStyle=cg;g.fillRect(GX+r*CW,GY-40,CW,GH+80);
   for(let y=0;y<ROWS;y++){
    const [cx,cy]=cellXY(r,y),idx=r*ROWS+y,cs=cellState[idx];
    g.strokeStyle='rgba(255,210,74,.55)';g.lineWidth=2;g.strokeRect(GX+r*CW+5,GY+y*CH+5,CW-10,CH-10);
