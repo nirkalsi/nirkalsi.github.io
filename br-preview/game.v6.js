@@ -364,7 +364,7 @@ function drawControls(){
  // spin button (right side, competitor layout)
  const sx=560,sy=cy0+56,idle=!busy,pul=idle?1+Math.sin(bgT*4)*.025:1,k=pk.spin?Math.max(0,1-(now()-pk.spin)/220):0;
  g.save();g.translate(sx,sy+4*k);g.scale(pul*(1-.07*k),pul*(1-.07*k));
- if(idle){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<2;i++){const t=((bgT*.9+i*.5)%1);g.globalAlpha=(1-t)*.55;g.strokeStyle='#ffc21a';g.lineWidth=6*(1-t)+1;g.beginPath();g.arc(0,0,84+t*34,0,7);g.stroke();}g.restore();}
+ if(idle){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<2;i++){const t=((bgT*.9+i*.5)%1);g.globalAlpha=(1-t)*.55;g.strokeStyle='#ffc21a';g.lineWidth=6*(1-t)+1;g.beginPath();g.arc(0,0,78+t*18,0,7);g.stroke();}g.restore();}
  g.shadowColor=idle?'#ffb000':'#000';g.shadowBlur=idle?34:8;g.shadowOffsetY=8;g.beginPath();g.arc(0,0,88,0,7);const rg=g.createLinearGradient(0,-88,0,88);rg.addColorStop(0,'#fff6c0');rg.addColorStop(.45,'#d89a10');rg.addColorStop(1,'#5a3000');g.fillStyle=rg;g.fill();g.shadowBlur=0;g.shadowOffsetY=0;
  g.beginPath();g.arc(0,0,74,0,7);const ig=g.createRadialGradient(-22,-34,6,0,0,80);ig.addColorStop(0,busy?'#e0e0e0':'#fff2a0');ig.addColorStop(.55,busy?'#8a8a8a':'#ffb81a');ig.addColorStop(1,busy?'#3a3a3a':'#c05a00');g.fillStyle=ig;g.fill();g.lineWidth=3;g.strokeStyle='rgba(90,40,0,.6)';g.stroke();
  g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(0,-40,44,20,0,0,7);g.fill();
