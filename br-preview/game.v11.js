@@ -34,7 +34,7 @@ const CW=136, CH=176, GX=20, GY=300, GW=CW*R, GH=CH*ROWS;
 const now=()=>performance.now();
 const fmtS=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009');
 // ---------- drawing helpers ----------
-const PAL={gold:['#6e3500','#d98a00','#ffe680','#fffbd0','#ffd24a','#c47a00','#5a2a00'],blue:['#0a0f6e','#2a3cff','#9ab0ff','#e8eeff','#5a7cff','#1a28b0','#060a4a'],amber:['#6e3a00','#ff9d20','#ffd9a0','#fff4e0','#ffb040','#a05e10','#3a2004'],red:['#6e0010','#e02030','#ff9aa0','#ffe8ea','#ff5a60','#a01020','#4a0008'],green:['#064a1a','#1ab04a','#9affb0','#e8fff0','#4aff80','#0a7a2a','#032a0e']};
+const PAL={gold:['#6e3500','#d98a00','#ffe680','#fffbd0','#ffd24a','#c47a00','#5a2a00'],blue:['#0a2a6e','#2a6aff','#9ac8ff','#e8f4ff','#5a9cff','#1a48b0','#06204a'],amber:['#6e3a00','#ff9d20','#ffd9a0','#fff4e0','#ffb040','#a05e10','#3a2004'],red:['#6e0010','#e02030','#ff9aa0','#ffe8ea','#ff5a60','#a01020','#4a0008'],green:['#064a1a','#1ab04a','#9affb0','#e8fff0','#4aff80','#0a7a2a','#032a0e']};
 function palFor(bv){if(!bv||!bv.jackpot)return PAL.gold;return {MINI:PAL.amber,MINOR:PAL.blue,MAJOR:PAL.red,GRAND:PAL.green}[bv.jackpot];}
 function bellPath(x,y,w,h){ // crown, shoulders, flared skirt
  g.beginPath();g.moveTo(x-w*.09,y-h*.5);g.quadraticCurveTo(x,y-h*.58,x+w*.09,y-h*.5);
