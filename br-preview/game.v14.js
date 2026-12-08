@@ -472,7 +472,7 @@ function draw(ts){
  g.restore();
  requestAnimationFrame(draw);}
 // ---------- reels ----------
-function initReels(){grid=[];for(let r=0;r<R;r++){grid.push([]);for(let y=0;y<ROWS;y++)grid[r].push(SYMS[rnd(SYMS.length)]);strips[r]=Array.from({length:40},()=>SYMS[rnd(SYMS.length)]);}}
+function initReels(){const out0=ME.playSpin(P,ME.rng,{keepGrids:true});grid=out0.baseGrid;for(let r=0;r<R;r++)strips[r]=Array.from({length:40},()=>SYMS[rnd(SYMS.length)]);if(out0.baseBellVals)for(const bb of out0.baseBellVals)cellState[bb.idx]={bell:bb.bv};}
 let raf2;function spinAnim(){let last=performance.now();(function f(t){const dt=t-last;last=t;let any=false;for(let r=0;r<R;r++)if(spinning[r]){reelOff[r]+=dt*(turbo?3.4:2.4);any=true;}if(any)raf2=requestAnimationFrame(f);})(last);}
 async function runSpin(){
  if(busy)return;{const sc=store.get('spins',0)+1;store.set('spins',sc);if(sc>=3&&!store.get('taught',false)&&!store.get('autoUsed',false)){store.set('taught',true);teachPop=true;}}const bet=BETS[betIdx];if(balance<bet){banner='OUT OF COINS';bannerT=1.5;toast={t:'Watch an ad or visit the shop',until:now()+2500};return;}
