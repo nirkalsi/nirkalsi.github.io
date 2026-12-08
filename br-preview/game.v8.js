@@ -219,8 +219,8 @@ function drawHeader(){
    drawMarqueePanel(60,92,600,198,360,180);
    g.save();g.translate(360,178);g.scale(sc,sc);g.rotate(Math.sin(bgT*3)*.03);drawBell(0,0,150,null,{glow:30,shine:((bgT*.8)%2.4<1)?(bgT*.8)%2.4:2,clap:Math.sin(bgT*5)*.5});
    const ns=String(bellCount);g.font=`900 84px ${AFh}`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=12;g.strokeStyle='#fff6c0';g.strokeText(ns,0,-6);const rg=g.createLinearGradient(0,-50,0,40);rg.addColorStop(0,'#ff6a4a');rg.addColorStop(.5,'#e0201a');rg.addColorStop(1,'#7a0008');g.fillStyle=rg;g.fillText(ns,0,-6);g.restore();
-   coinPile(236,240,250,10,.7);
    g.save();g.shadowColor='#ffb000';g.shadowBlur=18+winPulse*20;plate(120,246,480,40,'#fff59a','#d49a00',12,'#ffe27a');g.restore();
+   coinPile(136,252,120,7,.55);coinPile(468,252,120,7,.55);coinStack(170,248,2,.4);coinStack(545,248,3,.4);
    text('BELLS COLLECTED',360,267,fitSize('BELLS COLLECTED',30,440,AFh),'#e01e1e','center',['#fff6c0',6],AFh);}
  }else{
   const jp=[['GRAND',C.jackpots.GRAND,PAL.green],['MAJOR',C.jackpots.MAJOR,PAL.red],['MINOR',C.jackpots.MINOR,PAL.purple],['MINI',C.jackpots.MINI,PAL.blue]],bet=BETS[betIdx];
@@ -228,7 +228,7 @@ function drawHeader(){
   drawMarqueePanel(14,146,692,140,92,222);
   // big golden bell (left)
   g.save();g.translate(92,216);g.rotate(.13+Math.sin(bgT*1.6)*.04);drawBell(0,0,138,null,{glow:22,shine:((bgT*.7)%3<1)?(bgT*.7)%3:2,clap:Math.sin(bgT*1.6)*.4});g.restore();
-  coinPile(28,268,126,8,.6);
+  coinPile(22,272,140,10,.8);coinStack(56,268,3,.55);coinStack(138,272,2,.5);
   // stacked jackpot rows, right aligned, tapering
   const RX=592,RW=[410,378,346,314],RH=30;
   jp.forEach((j,i)=>{const w=RW[i],x=RX-w,y=149+i*34;
