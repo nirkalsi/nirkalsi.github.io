@@ -326,14 +326,14 @@ function lcdPanel(x,y,w,h,label,value,hot){
 }
 function spinsBanner(){
  if(!featureOn)return;
- const n=lamps,t=`${n} SPIN${n===1?'':'S'} REMAINING`,AF='"Arial Black",system-ui,sans-serif',w=420,h=58,x=360-w/2,y=GY+GH-h-10;
+ const n=lamps,t=`${n} SPIN${n===1?'':'S'} REMAINING`,AF='"Arial Black",system-ui,sans-serif',w=420,h=52,x=360-w/2,y=GY+GH+6;
  g.save();g.shadowColor='#ffb000';g.shadowBlur=18+Math.sin(bgT*6)*6;metalFrame(x,y,w,h,18);g.restore();
  g.beginPath();g.roundRect?g.roundRect(x+5,y+5,w-10,h-10,14):g.rect(x+5,y+5,w-10,h-10);const bg=g.createLinearGradient(0,y,0,y+h);bg.addColorStop(0,'#5a2a14');bg.addColorStop(1,'#2a0e06');g.fillStyle=bg;g.fill();
  text(t,360,y+h/2+1,fitSize(t,30,w-40,AF),'#fff6c0','center',['#2a0a00',6],AF);
 }
 function drawInfoBar(){
  const y=GY+GH+30;dispCredit+=(balance-dispCredit)*(Math.abs(balance-dispCredit)<1?1:.12);
- if(featureOn){
+ if(featureOn){const y=GY+GH+60;
   g.save();for(let i=0;i<3;i++){const lx=70+i*58,on=i<lamps;g.beginPath();g.arc(lx,y+30,21,0,7);const lg=g.createRadialGradient(lx-6,y+24,2,lx,y+30,23);lg.addColorStop(0,on?'#fffbd0':'#4a3a2a');lg.addColorStop(1,on?'#ff9d00':'#1a1008');g.fillStyle=lg;g.shadowColor='#ffb000';g.shadowBlur=on?24+Math.sin(bgT*8)*8:0;g.fill();g.shadowBlur=0;g.strokeStyle='#ffe27a';g.lineWidth=3;g.stroke();}g.restore();
   text('RESPINS',150,y+66,20,'#ffd24a');
   g.save();g.shadowColor='#ffb000';g.shadowBlur=14;metalFrame(356,y+2,340,68,18);g.restore();
