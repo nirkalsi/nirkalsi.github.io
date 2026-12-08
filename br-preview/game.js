@@ -1,3 +1,4 @@
+window.addEventListener('error',e=>{document.title='ERR '+e.message+' L'+e.lineno+':'+e.colno});
 (function(){
 const ME=MathEngine, P=ME.prepare(ME.CFG), C=ME.CFG, R=P.reels, ROWS=P.rows;
 const $=id=>document.getElementById(id), stage=$('stage');
