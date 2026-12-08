@@ -77,12 +77,15 @@ function playSpin(P, rng, opts = {}) {
   const lw = evalLines(P, g); const sc = scatterWin(P, g);
   let win = lw.total / nLines + sc.pay;
   const out = { lineWins: opts.trace ? lw.wins : undefined, scatterCount: sc.n, baseGrid: opts.keepGrids ? g : undefined, lineWin: lw.total / nLines, scatterWin: sc.pay, feature: null, jackpots: [], totalWin: 0 };
+  const baseBellVals = new Map(); // idx -> {value|jackpot}: values shown on reel bells
+  for (let r = 0; r < P.reels; r++) for (let y = 0; y < P.rows; y++)
+    if (g[r][y] === BELL) baseBellVals.set(r * P.rows + y, pickBellValue(P, rng));
+  out.baseBellVals = [...baseBellVals.entries()].map(([idx, bv]) => ({ idx, bv }));
   if (countBells(g) >= cfg.bell.triggerCount) {
     const cells = P.reels * P.rows;
-    const locked = new Map(); // idx -> {value|jackpot}
+    const locked = new Map(baseBellVals); // shown values carry into the feature unchanged
     const tr = opts.trace ? { initial: [], steps: [], payouts: [] } : null;
-    for (let r = 0; r < P.reels; r++) for (let y = 0; y < P.rows; y++)
-      if (g[r][y] === BELL) { const bv = pickBellValue(P, rng); locked.set(r * P.rows + y, bv); if (tr) tr.initial.push({ idx: r * P.rows + y, bv }); }
+    for (const [idx, bv] of baseBellVals) { if (tr) tr.initial.push({ idx, bv }); }
     let respins = cfg.bell.respins, steps = 0, grand = 0, major = false;
     const fp = cfg.bell.fillProbabilityByLockedCount;
     while (respins > 0 && locked.size < cells) {
